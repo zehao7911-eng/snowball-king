@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141e34" />
+  <title>SNOWBALL KING — 3D Christmas Roll-Up</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="state-playing">
+  <div id="portrait-stage">
+    <canvas id="game-canvas" aria-label="Snowball King 3D Alpine Village"></canvas>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Physical Size & Tier Progress HUD (Zero Score Grinding!) -->
+    <header id="hud-top">
+      <div id="hud-left">
+        <div class="size-pill">
+          <span id="hud-size" class="size-val">0.8m</span>
+          <div class="size-meta">
+            <span id="hud-tier-name" class="tier-name">COOKIE ROLLER</span>
+            <div class="grow-track"><div id="grow-bar"></div></div>
+          </div>
+        </div>
+        <div class="hud-subrow">
+          <span id="hud-rolled" class="hud-chip">🎁 0 ROLLED</span>
+          <span id="hud-next" class="hud-chip next-chip">NEXT: GIFTS</span>
+        </div>
+      </div>
+
+      <div id="hud-timer" class="timer-pill">
+        <span id="timer-val">50s</span>
+        <div class="timer-track"><div id="timer-bar"></div></div>
+      </div>
+
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+        <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Tier Unlock / Milestone Banner -->
+    <div id="banner-layer" aria-live="polite"></div>
+
+    <!-- Non-Blocking Instant Open-and-Play Gesture Prompt (100% pass-through, fades on first drag!) -->
+    <div id="drag-hint">
+      <div class="hint-title">SNOWBALL KING</div>
+      <div class="hint-gesture">
+        <span class="gesture-ring"><span class="gesture-dot"></span></span>
+        <span class="hint-text">Drag anywhere to roll · Swallow the Giant Tree!</span>
+      </div>
+    </div>
+
+    <!-- Compact Custom 3D Snowball Showcase Reveal Card -->
+    <section id="reveal-panel" class="hidden">
+      <div class="reveal-card">
+        <div class="reveal-header">
+          <div>
+            <div id="reveal-kicker" class="reveal-kicker">YOUR CHRISTMAS KATAMARI</div>
+            <h2 id="reveal-headline" class="reveal-headline">SNOWBALL COLOSSUS!</h2>
+          </div>
+          <div id="reveal-badge" class="rank-badge">KING</div>
+        </div>
+        <p id="reveal-quip" class="reveal-quip">You literally rolled up half the Christmas village square!</p>
+        <div class="reveal-stats">
+          <div class="stat-box"><span class="stat-k">DIAMETER</span><span id="stat-size" class="stat-v">0.8m</span></div>
+          <div class="stat-box"><span class="stat-k">ROLLED UP</span><span id="stat-rolled" class="stat-v">0</span></div>
+          <div class="stat-box"><span class="stat-k">GIANT TREE</span><span id="stat-tree" class="stat-v">NO</span></div>
+        </div>
+        <button id="btn-replay" type="button" class="cta-btn">ROLL AGAIN</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
